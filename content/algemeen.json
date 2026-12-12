@@ -21,11 +21,11 @@
     },
     {
       "dag": "Dinsdag",
-      "tijd": "08:00 – 17:00"
+      "tijd": "08:00 – 17:30"
     },
     {
       "dag": "Woensdag",
-      "tijd": "08:00 – 12:00"
+      "tijd": "08:00 – 17:30"
     },
     {
       "dag": "Donderdag",
@@ -33,7 +33,7 @@
     },
     {
       "dag": "Vrijdag",
-      "tijd": "08:00 – 17:00"
+      "tijd": "08:00 – 17:30"
     },
     {
       "dag": "Zaterdag / Zondag",
@@ -44,6 +44,6 @@
   "facebook_url": "https://www.facebook.com/louis.degroot.395/ ",
   "hero_sub": "Twee disciplines, één therapeut. \n\nFysiotherapie & Lichaamsgerichte therapie BodyMind  ",
   "email": "info@endurafysio.nl",
-  "adres": "Onder de Linden 21-9  6822KG  Arnhem",
+  "adres": "Onder de Linden 21-9  ",
   "banner_lgt_meta": "Niet vergoed via basisverzekering. Mogelijk deels vergoed via aanvullend pakket."
 }
