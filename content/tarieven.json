@@ -2,15 +2,15 @@
   "fysio": [
     {
       "omschrijving": "Intake & onderzoek (60 min)",
-      "prijs": "€ 54"
+      "prijs": "€ 55"
     },
     {
       "omschrijving": "Behandeling (45 min)",
-      "prijs": "€ 44"
+      "prijs": "€ 46,50"
     },
     {
       "omschrijving": "Korte behandeling (30 min)",
-      "prijs": "€ 32"
+      "prijs": "€ 35"
     }
   ],
   "lgt": [
