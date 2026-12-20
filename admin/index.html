@@ -1,11 +1,21 @@
 <!doctype html>
-<html>
+<html lang="nl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>EnduraFysio – Beheer</title>
 </head>
 <body>
-  <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+  <!--
+    Decap CMS (opvolger van Netlify CMS), exact vastgepind op versie 3.20.0.
+    De integrity-hash (SRI) zorgt dat de browser het script weigert als het
+    bestand op unpkg ooit verandert. Bijwerken: versienummer én hash samen
+    aanpassen (hash: https://data.jsdelivr.com/v1/package/npm/decap-cms@<versie>/flat,
+    bestand /dist/decap-cms.js, als "sha256-<hash>").
+  -->
+  <script src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"
+          integrity="sha256-Te4A87nayFmtWJzf56gh6zjn9tyP/Q2nsh5qDvJItNg="
+          crossorigin="anonymous"></script>
 </body>
 </html>

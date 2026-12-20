@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Endura – Praktijk voor Fysiotherapie en Manuele Natuurgeneeskunde</title>
+  <link rel="preload" as="image" href="images/praktijk/wachtkamer-2.jpg" media="(min-width: 981px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/praktijk/wachtkamer-2-900.jpg" media="(max-width: 980px)" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;1,400&family=Merriweather:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
@@ -74,13 +76,28 @@
     .hamburger span { display: block; width: 24px; height: 2px; background: var(--text); }
 
     /* HERO */
+    /* Praktijkfoto over de volle breedte; links loopt hij over in wit zodat de
+       tekst rustig leesbaar blijft. De foto is via het CMS (home_foto) te
+       vervangen: loadCMS() zet dan --hero-foto. */
     #hero {
+      --hero-foto: url("images/praktijk/wachtkamer-2.jpg");
+      position: relative;
+      isolation: isolate;
       min-height: 80vh;
       padding-top: var(--nav-height);
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
       align-items: center;
-      background: var(--white);
+      background: var(--white) var(--hero-foto) 70% 35% / cover no-repeat;
+    }
+    #hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.92) 36%,
+        rgba(255,255,255,.4) 60%, rgba(255,255,255,0) 82%);
     }
 
     .hero-text { padding: 3vh 5vw 6vh 8vw; }
@@ -105,31 +122,24 @@
     }
     .hero-title em { font-style: italic; color: var(--blue); }
 
+    /* Ondertitel: kleiner en rustiger, dicht onder de titel. */
+    .hero-title + .hero-sub { margin-top: -0.75rem; }
     .hero-sub {
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
-      max-width: 460px;
+      letter-spacing: 0.01em;
+      max-width: 420px;
       margin-bottom: 2rem;
-      line-height: 1.85;
+      line-height: 1.7;
     }
 
     .hero-visual {
-      background: var(--blue-light);
       height: 80vh;
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
       overflow: hidden;
-    }
-
-    .hero-visual-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
     }
 
     .hero-visual-inner {
@@ -332,6 +342,53 @@
     }
     .over-text p { color: var(--text-muted); margin-bottom: 0.9rem; font-size: 0.95rem; }
 
+    /* CITATEN-CARROUSEL: alle citaten in één grid-cel gestapeld, zodat de
+       container altijd zo hoog is als het langste citaat (geen hoogtesprong). */
+    .quote-carousel { margin: 1.5rem 0; }
+    .quote-slides { display: grid; }
+    /* Eerst het oude citaat langzaam uitfaden, pas daarna het nieuwe infaden. */
+    .quote-carousel { --quote-fade: 2s; }
+    .over-text .quote-slide {
+      grid-area: 1 / 1;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity var(--quote-fade) ease-in-out, visibility 0s linear var(--quote-fade);
+    }
+    .over-text .quote-slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity var(--quote-fade) ease-in-out var(--quote-fade), visibility 0s linear var(--quote-fade);
+    }
+    .quote-text { display: block; }
+    .quote-dots {
+      display: flex;
+      gap: 0.15rem;
+      margin-top: 0.4rem;
+      margin-left: calc(1.25rem + 3px - 10px); /* eerste stip lijnt uit met de citaattekst */
+    }
+    .quote-dots[hidden] { display: none; }
+    .quote-dot {
+      width: 28px; height: 28px;           /* ruim aanraakdoel op mobiel */
+      padding: 0; border: 0; background: none; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+    }
+    .quote-dot::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%;
+      border: 1.5px solid var(--blue); background: transparent;
+      transition: background-color 0.3s ease;
+    }
+    .quote-dot[aria-current="true"]::before { background: var(--blue); }
+    .quote-dot:hover::before { background: var(--blue); opacity: 0.6; }
+    .quote-dot[aria-current="true"]:hover::before { opacity: 1; }
+    .quote-dot:focus-visible { outline: 2px solid var(--orange); outline-offset: 0; }
+    @media (prefers-reduced-motion: reduce) {
+      .over-text .quote-slide,
+      .over-text .quote-slide.is-active,
+      .quote-dot::before { transition: none; }
+    }
+
     /* CV TIJDLIJN */
     .cv-section { margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
     .cv-section h3 { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); font-weight: 700; margin-bottom: 0.75rem; }
@@ -461,6 +518,10 @@
       margin-top: 0.5rem; align-self: flex-start;
     }
     .form-submit:hover { background: var(--blue-dark); }
+    /* Honeypot: buiten beeld (niet display:none, sommige spambots slaan dat over). */
+    .form-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+    .form-privacy { font-size: 0.82rem; color: var(--text-muted); line-height: 1.6; margin: 0.25rem 0 1rem; }
+    .form-privacy a { color: var(--blue); }
 
     .contact-info > p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 2rem; max-width: 70ch; }
     .contact-details { display: flex; flex-direction: column; gap: 1.25rem; }
@@ -500,6 +561,17 @@
     /* MOBILE */
     @media (max-width: 980px) {
       #hero { grid-template-columns: 1fr; } .hero-visual { display: none; } .hero-text { padding: 6vh 6vw; }
+      /* Mobiel: foto als band boven de tekst, die zacht overloopt in wit. */
+      #hero { --hero-foto: url("images/praktijk/wachtkamer-2-900.jpg"); background-image: none; }
+      #hero::after {
+        content: ""; position: absolute; left: 0; right: 0; top: var(--nav-height); height: 42vh; z-index: -2;
+        background: var(--hero-foto) center 35% / cover no-repeat;
+      }
+      #hero::before {
+        background: linear-gradient(180deg, rgba(255,255,255,0) calc(var(--nav-height) + 24vh),
+          #fff calc(var(--nav-height) + 42vh));
+      }
+      #hero .hero-text { padding-top: 37vh; }
       #over-mij { grid-template-columns: 1fr; } .over-photo { margin: 0 auto; }
       .fysio-grid { grid-template-columns: 1fr; gap: 2rem; }
       .tarieven-columns { grid-template-columns: 1fr; } .vergoeding-block { grid-template-columns: 1fr; }
@@ -519,7 +591,7 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#hero" class="nav-logo">Endura</a>
+  <a href="#hero" class="nav-logo" aria-label="Endura – naar boven">endura</a>
   <ul class="nav-links" id="nav-links">
     <li><a href="#over-mij">Over mij</a></li>
     <li><a href="#fysiotherapie" class="nav-fysio">Fysiotherapie</a></li>
@@ -533,13 +605,11 @@
 <!-- HERO -->
 <section id="hero">
   <div class="hero-text reveal">
-    <span class="hero-eyebrow" id="cms-stad">Solopraktijk · Arnhem &amp; Nijmegen</span>
     <h1 class="hero-title" id="cms-hero-kop">Fysiotherapie en lichaamsgerichte therapie</h1>
     <p class="hero-sub" id="cms-hero-subkop">Twee disciplines, één therapeut. Directe toegang, zonder verwijzing.</p>
     <a href="#contact" class="btn-primary" id="cms-hero-knop-tekst">Maak een afspraak</a>
   </div>
   <div class="hero-visual">
-    <img class="hero-visual-img" id="cms-home-foto" alt="" />
     <div class="hero-visual-inner">
       <div class="hero-spec-box">
         <h4>Gespecialiseerd in</h4>
@@ -568,11 +638,23 @@
     <div class="section-header">
       <h2>Over mij</h2>
     </div>
-    <blockquote id="cms-citaat">"Ik geloof dat echt herstel begint wanneer lichaam én geest samenwerken."</blockquote>
-    <blockquote class="over-quote-plato">
-      <span id="cms-citaat-tekst">"Laat niemand je overhalen zijn lichaam te genezen, als hij niet eerst gevraagd heeft zijn ziel te genezen."</span>
-      <cite>— <span id="cms-citaat-bron">Plato</span></cite>
-    </blockquote>
+    <div class="quote-carousel" id="cms-citaten" role="region" aria-roledescription="carrousel" aria-label="Citaten">
+      <div class="quote-slides" aria-live="off">
+        <blockquote class="quote-slide is-active">
+          <span class="quote-text">“If you want to make the world a better place, start by making people safe.”</span>
+          <cite>— Stephen Porges</cite>
+        </blockquote>
+        <blockquote class="quote-slide">
+          <span class="quote-text">“Laat niemand je overhalen zijn lichaam te genezen, als hij niet eerst gevraagd heeft zijn ziel te genezen.”</span>
+          <cite>— Plato</cite>
+        </blockquote>
+        <blockquote class="quote-slide">
+          <span class="quote-text">“Schoonheid is niets anders dan vrijheid in de gestalte.”</span>
+          <cite>— naar Friedrich Schiller</cite>
+        </blockquote>
+      </div>
+      <div class="quote-dots" role="group" aria-label="Kies een citaat" hidden></div>
+    </div>
     <p id="cms-over-alinea1">Ik ben fysiotherapeut en lichaamsgerichte therapeut met een passie voor integraal werken. Na jaren in de reguliere fysiotherapie groeide mijn interesse in therapievormen die verder gaan dan het symptoom — en die de wijsheid van het lichaam als vertrekpunt nemen.</p>
     <p id="cms-over-alinea2">In mijn praktijk in Arnhem en Nijmegen begeleid ik mensen met vaak chronische klachten, spanning en pijn naar meer vitaliteit en veerkracht. Ik maak gebruik van verschillende behandelmethoden maar werk altijd individugericht en houd rekening met jouw persoonlijke omstandigheden en biografie.</p>
     <p id="cms-over-alinea3">Ik ben geen traumatherapeut maar heb mij op verschillende manieren geschoold om traumasensitief te werken.</p>
@@ -639,7 +721,6 @@
   </div>
   <div class="therapie-grid" id="cms-therapie-grid">
     <div class="therapie-card reveal" onclick="toggleCard(this)">
-      <div class="card-number">Methode 01</div>
       <div class="card-title">Oefenmethode Brouw</div>
       <div class="card-subtitle">Beweging & zelfregulatie</div>
       <p class="card-text">Een actieve lichaamsgerichte methode gericht op het herstellen van natuurlijke bewegingspatronen.</p>
@@ -647,7 +728,6 @@
       <button class="card-toggle">Meer lezen <svg viewBox="0 0 16 16" fill="none"><path d="M4 6 L8 10 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </div>
     <div class="therapie-card reveal" onclick="toggleCard(this)">
-      <div class="card-number">Methode 02</div>
       <div class="card-title">FOI</div>
       <div class="card-subtitle">Functionele Orthopedie &amp; Integratie</div>
       <p class="card-text">Een manuele therapievorm die structurele en functionele disbalansen integreert via zachte, gerichte technieken.</p>
@@ -655,7 +735,6 @@
       <button class="card-toggle">Meer lezen <svg viewBox="0 0 16 16" fill="none"><path d="M4 6 L8 10 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </div>
     <div class="therapie-card reveal" onclick="toggleCard(this)">
-      <div class="card-number">Methode 03</div>
       <div class="card-title">Body Stress Release</div>
       <div class="card-subtitle">Loslaten van vastgezette spanning</div>
       <p class="card-text">Een zachte methode die vastgezette stress in het zenuwstelsel opspoort en helpt te ontladen.</p>
@@ -663,7 +742,6 @@
       <button class="card-toggle">Meer lezen <svg viewBox="0 0 16 16" fill="none"><path d="M4 6 L8 10 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </div>
     <div class="therapie-card reveal" onclick="toggleCard(this)">
-      <div class="card-number">Methode 04</div>
       <div class="card-title">Antroposofische fysiotherapie</div>
       <div class="card-subtitle">Mens als heel wezen</div>
       <p class="card-text">Een verdieping van de reguliere fysiotherapie vanuit de antroposofische visie op de mens.</p>
@@ -671,7 +749,6 @@
       <button class="card-toggle">Meer lezen <svg viewBox="0 0 16 16" fill="none"><path d="M4 6 L8 10 L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     </div>
     <div class="therapie-card reveal" onclick="toggleCard(this)">
-      <div class="card-number">Methode 05</div>
       <div class="card-title">SSP – Safe &amp; Sound Protocol</div>
       <div class="card-subtitle">Zenuwstelsel via geluid kalibreren</div>
       <p class="card-text">Het Safe and Sound Protocol van Stephen Porges gebruikt gespecialiseerde muziek om het zenuwstelsel te reguleren.</p>
@@ -822,6 +899,12 @@
         </select>
       </div>
       <div class="form-group"><label for="bericht">Bericht</label><textarea id="bericht" name="bericht" placeholder="Uw vraag of verzoek..."></textarea></div>
+      <!-- Honeypot tegen spam: onzichtbaar voor bezoekers; Formspree negeert berichten waarin dit veld is ingevuld. -->
+      <div class="form-hp" aria-hidden="true">
+        <label for="gotcha">Laat dit veld leeg</label>
+        <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
+      </div>
+      <p class="form-privacy">Ik gebruik je gegevens alleen om te reageren op je bericht. Lees de <a href="privacy.pdf" target="_blank" rel="noopener noreferrer">privacyverklaring</a>.</p>
       <button type="submit" class="form-submit" data-fs-submit-btn>Verstuur bericht →</button>
       <div data-fs-success>✓ Bedankt! Ik neem snel contact met u op.</div>
     </form>
@@ -883,6 +966,93 @@
   }
   initCvToggle();
 
+  // ── Citaten-carrousel (Over mij) ──
+  // Elke 8 s: oud citaat fadet langzaam uit, daarna fadet het nieuwe in (CSS); pauzeert bij hover en toetsenbordfocus; bij
+  // prefers-reduced-motion alleen handmatig wisselen. Zonder JS blijft het
+  // eerste citaat (.is-active in de HTML) zichtbaar.
+  const quoteCarousel = (() => {
+    const root = document.getElementById('cms-citaten');
+    if (!root) return { refresh() {} };
+    const track = root.querySelector('.quote-slides');
+    const dotsWrap = root.querySelector('.quote-dots');
+    const INTERVAL = 8000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let slides = [], dots = [], current = 0, timer = null, hovered = false, focused = false;
+
+    function show(i, fromUser) {
+      if (!slides.length) return;
+      current = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => {
+        const on = n === current;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      dots.forEach((d, n) => d.setAttribute('aria-current', n === current ? 'true' : 'false'));
+      // Alleen bij handmatig wisselen voorlezen; automatisch wisselen blijft stil.
+      track.setAttribute('aria-live', fromUser ? 'polite' : 'off');
+    }
+    function schedule() {
+      clearInterval(timer);
+      timer = null;
+      const canAutoplay = slides.length > 1 && !reduceMotion.matches && !hovered && !focused && !document.hidden;
+      if (canAutoplay) timer = setInterval(() => show(current + 1, false), INTERVAL);
+    }
+    function refresh() {
+      slides = Array.from(track.querySelectorAll('.quote-slide'));
+      slides.forEach((s, n) => {
+        s.setAttribute('role', 'group');
+        s.setAttribute('aria-roledescription', 'citaat');
+        s.setAttribute('aria-label', `${n + 1} van ${slides.length}`);
+      });
+      dotsWrap.replaceChildren();
+      dots = slides.map((s, n) => {
+        const bron = (s.querySelector('cite')?.textContent || '').replace(/^\s*—\s*/, '').trim();
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'quote-dot';
+        btn.setAttribute('aria-label', `Toon citaat ${n + 1} van ${slides.length}${bron ? ': ' + bron : ''}`);
+        btn.addEventListener('click', () => { show(n, true); schedule(); });
+        dotsWrap.appendChild(btn);
+        return btn;
+      });
+      dotsWrap.hidden = slides.length < 2;
+      show(0, false);
+      schedule();
+    }
+
+    root.addEventListener('mouseenter', () => { hovered = true; schedule(); });
+    root.addEventListener('mouseleave', () => { hovered = false; schedule(); });
+    // Alleen toetsenbordfocus pauzeert; een muisklik op een stip laat de carrousel doorlopen.
+    root.addEventListener('focusin', (e) => {
+      if (e.target.matches && e.target.matches(':focus-visible')) { focused = true; schedule(); }
+    });
+    root.addEventListener('focusout', (e) => {
+      if (!root.contains(e.relatedTarget)) { focused = false; schedule(); }
+    });
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+
+    refresh();
+    return { refresh };
+  })();
+
+  // Bouwt één citaat-slide uit CMS-data (via textContent, dus geen HTML-injectie).
+  function buildQuoteSlide(tekst, bron) {
+    const clean = String(tekst).trim().replace(/^["'“”„‘’]+|["'“”„‘’]+$/g, '').trim();
+    const bq = document.createElement('blockquote');
+    bq.className = 'quote-slide';
+    const span = document.createElement('span');
+    span.className = 'quote-text';
+    span.textContent = `“${clean}”`;
+    bq.appendChild(span);
+    if (bron && String(bron).trim()) {
+      const cite = document.createElement('cite');
+      cite.textContent = `— ${String(bron).trim()}`;
+      bq.appendChild(cite);
+    }
+    return bq;
+  }
+
   // ── Formspree contactformulier ──
   window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   formspree('initForm', { formElement: '#contact-form', formId: 'moeveqpa' });
@@ -896,7 +1066,6 @@
       const res = await fetch('content/algemeen.json');
       if (!res.ok) throw new Error(res.status);
       const d = await res.json();
-      if (d.stad) document.getElementById('cms-stad').textContent = 'Solopraktijk · ' + d.stad;
       if (d.hero_kop) {
         const el = document.getElementById('cms-hero-kop');
         if (el) el.textContent = d.hero_kop;
@@ -907,13 +1076,14 @@
         if (el) el.textContent = d.hero_subkop;
       }
       if (d.home_foto) {
-        const img = document.getElementById('cms-home-foto');
-        if (img) {
-          // Bij een laadfout blijft de lichtblauwe achtergrond van .hero-visual zichtbaar
-          img.addEventListener('error', () => { img.style.display = 'none'; });
-          img.addEventListener('load', () => { img.style.display = 'block'; });
-          img.src = d.home_foto;
-        }
+        // Eerst laden; pas bij succes de hero-achtergrond vervangen. Bij een
+        // laadfout blijft de standaard praktijkfoto staan.
+        const hero = document.getElementById('hero');
+        const probe = new Image();
+        probe.addEventListener('load', () => {
+          if (hero) hero.style.setProperty('--hero-foto', `url("${encodeURI(d.home_foto)}")`);
+        });
+        probe.src = d.home_foto;
       }
       if (d.hero_knop_tekst || d.hero_knop_link) {
         const el = document.getElementById('cms-hero-knop-tekst');
@@ -948,8 +1118,11 @@
       const setSocialLink = (id, url) => {
         const el = document.getElementById(id);
         if (!el) return;
-        const trimmed = (url || '').trim();
-        if (!trimmed || trimmed.includes('#')) {
+        let trimmed = (url || '').trim();
+        // "www.linkedin.com/…" zonder schema zou een pad op de eigen site worden.
+        if (trimmed && !/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) trimmed = 'https://' + trimmed;
+        // Alleen https-links toestaan (geen javascript:, http: e.d.).
+        if (!trimmed || trimmed.includes('#') || !/^https:\/\//i.test(trimmed)) {
           el.style.display = 'none';
         } else {
           el.href = trimmed;
@@ -1003,9 +1176,6 @@
       const res = await fetch('content/over_mij.json');
       if (!res.ok) throw new Error(res.status);
       const d = await res.json();
-      if (d.citaat) document.getElementById('cms-citaat').textContent = d.citaat;
-      if (d.citaat_tekst) document.getElementById('cms-citaat-tekst').textContent = d.citaat_tekst;
-      if (d.citaat_bron) document.getElementById('cms-citaat-bron').textContent = d.citaat_bron;
       if (d.alinea1) document.getElementById('cms-over-alinea1').textContent = d.alinea1;
       if (d.alinea2) document.getElementById('cms-over-alinea2').textContent = d.alinea2;
       if (d.alinea3) document.getElementById('cms-over-alinea3').textContent = d.alinea3;
@@ -1021,6 +1191,25 @@
       }
     } catch (e) {
       console.warn('[CMS] over_mij.json kon niet worden geladen, statische tekst blijft staan.', e);
+    }
+
+    // over_mij.json → citaten-carrousel (apart blok: een fout hier laat de rest van Over mij intact)
+    try {
+      const res = await fetch('content/over_mij.json');
+      if (!res.ok) throw new Error(res.status);
+      const d = await res.json();
+      const items = Array.isArray(d.citaten)
+        ? d.citaten.filter(c => c && typeof c.tekst === 'string' && c.tekst.trim())
+        : [];
+      const track = document.querySelector('#cms-citaten .quote-slides');
+      if (track && items.length) {
+        track.replaceChildren(...items.map(c => buildQuoteSlide(c.tekst, c.bron)));
+        quoteCarousel.refresh();
+        // Eventuele dynamisch gerenderde .reveal-elementen registreren bij de scroll-observer.
+        document.querySelectorAll('#cms-citaten .reveal:not(.visible)').forEach(el => obs.observe(el));
+      }
+    } catch (e) {
+      console.warn('[CMS] citaten uit over_mij.json konden niet worden geladen, statische citaten blijven staan.', e);
     }
 
     // fysiotherapie.json → Fysiotherapie sectie
@@ -1059,10 +1248,8 @@
       if (Array.isArray(d.methoden) && d.methoden.length) {
         const grid = document.getElementById('cms-therapie-grid');
         if (grid) {
-          grid.innerHTML = d.methoden.map((m, i) => {
-            const nr = String(i + 1).padStart(2, '0');
+          grid.innerHTML = d.methoden.map((m) => {
             return `<div class="therapie-card reveal" onclick="toggleCard(this)">
-              <div class="card-number">Methode ${nr}</div>
               <div class="card-title">${m.titel}</div>
               <div class="card-subtitle">${m.subtitel}</div>
               <p class="card-text">${m.korte_tekst}</p>
@@ -1193,6 +1380,9 @@
 
   loadCMS();
 </script>
-<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+<!-- Formspree, exact vastgepind (1.1.5) met integriteitscontrole (SRI). Versie en hash samen bijwerken; ook de CSP in netlify.toml noemt dit pad. -->
+<script src="https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js"
+        integrity="sha256-NRTy7NVDMldoedsXAVvUPE7ADGMiUzbsbAc/ftHinGc="
+        crossorigin="anonymous" defer></script>
 </body>
 </html>

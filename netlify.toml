@@ -1,0 +1,68 @@
+# Beveiligingsheaders voor de praktijkwebsite (Netlify).
+# Let op: `npx serve .` leest dit bestand niet; de headers werken pas op Netlify.
+
+# ── Basisheaders voor alle paden (ook /admin en de PDF's) ──
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# ── Content-Security-Policy voor de homepage ──
+# Bewust alleen op "/" en "/index.html" en niet op "/*": Netlify voegt headers van
+# overlappende regels samen, en dan zou deze strakke CSP ook /admin (Decap CMS)
+# blokkeren. Toegestaan:
+#   - scripts: eigen inline scripts + exact de vastgepinde Formspree-bibliotheek
+#   - stijlen/lettertypen: eigen inline stijlen + Google Fonts
+#   - afbeeldingen: alleen van de eigen site (images/) en inline data:-iconen
+#   - verbindingen/formulier: alleen de eigen site en Formspree
+# 'unsafe-inline' is nodig omdat de pagina inline <script>/<style> en onclick=
+# gebruikt; er wordt geen script van andere domeinen toegestaan.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = """\
+      default-src 'self'; \
+      script-src 'self' 'unsafe-inline' https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js; \
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
+      font-src 'self' https://fonts.gstatic.com; \
+      img-src 'self' data:; \
+      connect-src 'self' https://formspree.io; \
+      form-action 'self' https://formspree.io; \
+      frame-ancestors 'self'; \
+      base-uri 'self'; \
+      object-src 'none'; \
+      upgrade-insecure-requests\
+      """
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Content-Security-Policy = """\
+      default-src 'self'; \
+      script-src 'self' 'unsafe-inline' https://unpkg.com/@formspree/ajax@1.1.5/dist/global.js; \
+      style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; \
+      font-src 'self' https://fonts.gstatic.com; \
+      img-src 'self' data:; \
+      connect-src 'self' https://formspree.io; \
+      form-action 'self' https://formspree.io; \
+      frame-ancestors 'self'; \
+      base-uri 'self'; \
+      object-src 'none'; \
+      upgrade-insecure-requests\
+      """
+
+# ── /admin (Decap CMS) ──
+# Geen CSP: Decap laadt van unpkg.com, praat met api.github.com, logt in via een
+# pop-up van api.netlify.com en toont afbeeldingen via blob:/raw.githubusercontent.com.
+# Een CSP die dat allemaal toestaat is lokaal niet te testen (inloggen werkt alleen op
+# Netlify) en een fout zou het beheer onbruikbaar maken. Het script zelf is wel
+# vastgepind op één versie met een integriteitscontrole (SRI) in admin/index.html.
+# Het beheer hoeft niet in zoekmachines te staan:
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

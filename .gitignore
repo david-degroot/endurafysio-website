@@ -1,1 +1,6 @@
 preview-draft.bat
+
+# Lokaal, niet publiceren
+.claude/
+index-blauw.html
+index-warm.html
