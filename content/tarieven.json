@@ -15,22 +15,22 @@
   ],
   "lgt": [
     {
-      "omschrijving": "Kennismakingsgesprek (30 min)",
+      "omschrijving": "Kennismakingsgesprek telefonisch",
       "prijs": "Gratis"
     },
     {
       "omschrijving": "Sessie (60 min)",
-      "prijs": "€ 65"
+      "prijs": "€ 67"
     },
     {
       "omschrijving": "Sessie (45 min)",
-      "prijs": "€ 54"
+      "prijs": "€ 55"
     }
   ],
   "fysio_note": "Zonder contract met zorgverzekeraars. Nota indienen bij aanvullende verzekering — vergoeding afhankelijk van polis. AGB-zorgverlener: 04-105104 · AGB-praktijk: 04-059750",
   "lgt_note": "Niet vergoed via basisverzekering. Mogelijk deels vergoed via aanvullend pakket. Geregistreerd bij VBAG, RBCZ en NVAZ · AGB: 90-102929 · Praktijk: 90-062320",
   "vergoeding_fysio_titel": "Fysiotherapie & verzekering",
-  "vergoeding_fysio_tekst": "Gedeeltelijk vergoed vanuit de aanvullende verzekering volgens de voorwaarden die gelden voor niet gecontracteerde zorg. De hoogte is afhankelijk van jouw polis. \nFysiotherapie wordt voor het grootste gedeelte vergoed vanuit de aanvullende verzekering. Kinderen tot 18 jaar en sommige chronische aandoeningen vallen onder de basisverzekering. ",
+  "vergoeding_fysio_tekst": "Fysiotherapie wordt gedeeltelijk vergoed vanuit de aanvullende verzekering volgens de voorwaarden die gelden voor niet gecontracteerde zorg. De hoogte is afhankelijk van jouw polis. \nFysiotherapie valt in de meeste gevallen onder de aanvullende verzekering. Kinderen tot 18 jaar en sommige chronische aandoeningen vallen onder de basisverzekering. ",
   "vergoeding_lgt_titel": "Lichaamsgerichte therapie & verzekering",
-  "vergoeding_lgt_tekst": "Lichaamsgerichte therapie valt niet onder de basisverzekering. Veel aanvullende verzekeringen vergoeden in 2027 een deel, meestal € 25 tot € 50 per behandeldag, met een maximum per jaar. Kijk in je polis bij ‘alternatieve geneeswijzen’. Ik ben aangesloten bij VBAG, RBCZ en NVAZ."
+  "vergoeding_lgt_tekst": "Mogelijke vergoeding loopt via de aanvullende verzekering voor alternatieve (natuurgeneeskundige) en of antroposofische zorg (codes 24005 en 24003)."
 }
